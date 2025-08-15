@@ -1,0 +1,221 @@
+import { Chart, registerables } from "chart.js";
+import "chartjs-adapter-date-fns";
+Chart.register(...registerables);
+
+const ctx = document.getElementById("myChart") as HTMLCanvasElement;
+
+const limpStartDate = new Date(2019, 2, 27);
+
+// Match 11th, 2022
+
+type LimpPetDate = {
+  pet: string;
+  date: Date;
+};
+
+const limpPetDates: LimpPetDate[] = [
+  {
+    pet: "Kalphite princess",
+    date: new Date(2022, 2, 11),
+  },
+  {
+    pet: "Tiny tempor",
+    date: new Date(2023, 3, 8),
+  },
+  {
+    pet: "Baby mole",
+    date: new Date(2024, 1, 7),
+  },
+  {
+    pet: "Scurry",
+    date: new Date(2024, 8, 30),
+  },
+];
+
+type PetReleaseDate = {
+  name: string;
+  releaseDate: Date;
+  source: string;
+};
+
+const petReleaseDates: PetReleaseDate[] = [
+  {
+    name: "Dom",
+    releaseDate: new Date(2025, 6, 23),
+    source: "Doom of Mokhaiotl",
+  },
+  {
+    name: "Yami",
+    releaseDate: new Date(2025, 4, 15),
+    source: "Yama",
+  },
+  {
+    name: "Bran",
+    releaseDate: new Date(2025, 3, 5),
+    source: "Royal Tians",
+  },
+  {
+    name: "Huberte",
+    releaseDate: new Date(2024, 8, 25),
+    source: "The Hueycoatl",
+  },
+  {
+    name: "Moxi",
+    releaseDate: new Date(2024, 8, 25),
+    source: "Amoxliatl",
+  },
+  {
+    name: "Nid",
+    releaseDate: new Date(2024, 7, 28),
+    source: "Araxxor",
+  },
+  {
+    name: "Smol heredit",
+    releaseDate: new Date(2024, 2, 20),
+    source: "Sol Heredit",
+  },
+  {
+    name: "Scurry",
+    releaseDate: new Date(2024, 0, 24),
+    source: "Scurrius",
+  },
+  {
+    name: "Baron",
+    releaseDate: new Date(2023, 6, 26),
+    source: "Duke Sucellus",
+  },
+  {
+    name: "Butch",
+    releaseDate: new Date(2023, 6, 26),
+    source: "Vardorvis",
+  },
+  {
+    name: "Lil'viathan",
+    releaseDate: new Date(2023, 6, 26),
+    source: "The Leviathan",
+  },
+  {
+    name: "Wisp",
+    releaseDate: new Date(2023, 6, 26),
+    source: "The Whisperer",
+  },
+  {
+    name: "Muphin",
+    releaseDate: new Date(2023, 0, 11),
+    source: "Phantom Muspah",
+  },
+  {
+    name: "Tumeken's guardian",
+    releaseDate: new Date(2022, 7, 24),
+    source: "Tombs of Amascut",
+  },
+  {
+    name: "Nexling",
+    releaseDate: new Date(2022, 0, 22),
+    source: "Nex",
+  },
+  {
+    name: "Tiny tempor",
+    releaseDate: new Date(2021, 2, 24),
+    source: "Tempoross",
+  },
+  {
+    name: "Little nightmare",
+    releaseDate: new Date(2020, 1, 6),
+    source: "Phosani's Nightmare",
+  },
+  {
+    name: "Smolcano",
+    releaseDate: new Date(2019, 6, 25),
+    source: "Zalcano",
+  },
+  {
+    name: "Youngllef",
+    releaseDate: new Date(2019, 6, 25),
+    source: "The Gauntlet",
+  },
+  {
+    name: "Sraracha",
+    releaseDate: new Date(2019, 6, 4),
+    source: "Sarachnis",
+  },
+  {
+    name: "Ikkle hydra",
+    releaseDate: new Date(2019, 0, 10),
+    source: "Alchemical Hydra",
+  },
+];
+
+type Datapoint = {
+  date: Date;
+  event: string;
+  name: string;
+  numLeft: number;
+};
+
+let points: Datapoint[] = limpPetDates
+  .map((pet) => ({
+    date: pet.date,
+    event: "Acquired",
+    name: pet.pet,
+    numLeft: 1,
+  }))
+  .concat(
+    petReleaseDates.map((pet) => ({
+      date: pet.releaseDate,
+      event: "Released",
+      name: pet.name,
+      numLeft: 1,
+    }))
+  );
+
+points.sort((a, b) => a.date.getTime() - b.date.getTime());
+
+// Properly set numLeft for each event
+points.reduce((acc, point) => {
+  if (point.event === "Released") {
+    acc++;
+  } else {
+    acc--;
+  }
+  point.numLeft = acc;
+  return acc;
+}, 29);
+
+const data = points
+  .map((point) => ({
+    x: point.date,
+    y: point.numLeft,
+  }))
+  .concat([
+    {
+      x: new Date(),
+      y: points[points.length - 1]?.numLeft || 0,
+    },
+  ]);
+
+new Chart(ctx, {
+  type: "line",
+  data: {
+    datasets: [
+      {
+        label: "# of pets Limpwurt needs to grind",
+        data,
+        stepped: "before",
+        borderWidth: 1,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    scales: {
+      x: {
+        type: "time",
+        time: {
+          unit: "day",
+        },
+      },
+      y: { beginAtZero: true },
+    },
+  },
+});
