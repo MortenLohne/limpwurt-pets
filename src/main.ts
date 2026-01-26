@@ -153,7 +153,7 @@ type Datapoint = {
   numLeft: number;
 };
 
-let points: Datapoint[] = limpPetDates
+let petDates: Datapoint[] = limpPetDates
   .map((pet) => ({
     date: pet.date,
     event: "Acquired",
@@ -166,13 +166,13 @@ let points: Datapoint[] = limpPetDates
       event: "Released",
       name: pet.name,
       numLeft: 1,
-    }))
+    })),
   );
 
-points.sort((a, b) => a.date.getTime() - b.date.getTime());
+petDates.sort((a, b) => a.date.getTime() - b.date.getTime());
 
 // Properly set numLeft for each event
-points.reduce((acc, point) => {
+petDates.reduce((acc, point) => {
   if (point.event === "Released") {
     acc++;
   } else {
@@ -182,15 +182,17 @@ points.reduce((acc, point) => {
   return acc;
 }, 29);
 
-const data = points
+const data = petDates
   .map((point) => ({
     x: point.date,
     y: point.numLeft,
+    name: point.name,
   }))
   .concat([
     {
       x: new Date(),
-      y: points[points.length - 1]?.numLeft || 0,
+      y: petDates[petDates.length - 1]?.numLeft || 0,
+      name: "Current",
     },
   ]);
 
@@ -203,6 +205,7 @@ new Chart(ctx, {
         data,
         stepped: "before",
         borderWidth: 1,
+        fill: true,
       },
     ],
   },
@@ -216,6 +219,28 @@ new Chart(ctx, {
         },
       },
       y: { beginAtZero: true },
+    },
+    plugins: {
+      tooltip: {
+        backgroundColor: "rgba(0,0,0,0.8)",
+        titleColor: "#fff",
+        bodyColor: "#fff",
+        borderColor: "red",
+        borderWidth: 1,
+        padding: 10,
+        displayColors: false, // removes color box
+
+        callbacks: {
+          title: (context) => {
+            // context is an array of points hovered; for stepped chart usually 1 point
+            const date = context[0] ? context[0].parsed.x : new Date(); // timestamp
+            return new Date(date).toLocaleDateString();
+          },
+          label: (context) => {
+            return `Limpwurt obtained ${(context.parsed as any).name || ""}`;
+          },
+        },
+      },
     },
   },
 });
