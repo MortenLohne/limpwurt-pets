@@ -30,6 +30,10 @@ const limpPetDates: LimpPetDate[] = [
     pet: "Scurry",
     date: new Date(2024, 8, 30),
   },
+  {
+    pet: "Bran",
+    date: new Date(2025, 8, 17),
+  },
 ];
 
 type PetReleaseDate = {
@@ -39,6 +43,11 @@ type PetReleaseDate = {
 };
 
 const petReleaseDates: PetReleaseDate[] = [
+  {
+    name: "Gull",
+    releaseDate: new Date(2025, 11, 19),
+    source: "Shellbane Gryphon",
+  },
   {
     name: "Dom",
     releaseDate: new Date(2025, 6, 23),
@@ -237,7 +246,7 @@ new Chart(ctx, {
             return new Date(date).toLocaleDateString();
           },
           label: (context) => {
-            return `Limpwurt obtained ${(context.parsed as any).name || ""}`;
+            return `${(context.parsed as any).y + " more pets" || ""}`;
           },
         },
       },
