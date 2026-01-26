@@ -159,6 +159,7 @@ type Datapoint = {
   date: Date;
   event: string;
   name: string;
+  source: string;
   numLeft: number;
 };
 
@@ -167,6 +168,7 @@ let petDates: Datapoint[] = limpPetDates
     date: pet.date,
     event: "Acquired",
     name: pet.pet,
+    source: "",
     numLeft: 1,
   }))
   .concat(
@@ -174,6 +176,7 @@ let petDates: Datapoint[] = limpPetDates
       date: pet.releaseDate,
       event: "Released",
       name: pet.name,
+      source: pet.source,
       numLeft: 1,
     })),
   );
@@ -196,12 +199,16 @@ const data = petDates
     x: point.date,
     y: point.numLeft,
     name: point.name,
+    source: point.source,
+    event: point.event,
   }))
   .concat([
     {
       x: new Date(),
       y: petDates[petDates.length - 1]?.numLeft || 0,
       name: "Current",
+      source: "",
+      event: "Current",
     },
   ]);
 
@@ -246,7 +253,15 @@ new Chart(ctx, {
             return new Date(date).toLocaleDateString();
           },
           label: (context) => {
-            return `${(context.parsed as any).y + " more pets" || ""}`;
+            const point = (context as any).raw;
+
+            if (point.event === "Released") {
+              return `${point.name} (${point.source} pet) was added to the game`;
+            } else if (point.event === "Current") {
+              return `Currently ${point.y} left`;
+            } else {
+              return `Limpwurt obtained ${point.name}`;
+            }
           },
         },
       },
