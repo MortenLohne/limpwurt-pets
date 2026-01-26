@@ -217,7 +217,7 @@ new Chart(ctx, {
   data: {
     datasets: [
       {
-        label: "# of pets Limpwurt needs to grind",
+        label: "# of pets Limpwurt needs in order to complete the chunk map",
         data,
         stepped: "before",
         borderWidth: 1,
