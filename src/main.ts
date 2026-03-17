@@ -34,6 +34,10 @@ const limpPetDates: LimpPetDate[] = [
     pet: "Bran",
     date: new Date(2025, 8, 17),
   },
+  {
+    pet: "Beef",
+    date: new Date(2026, 3, 15),
+  },
 ];
 
 type PetReleaseDate = {
@@ -43,6 +47,11 @@ type PetReleaseDate = {
 };
 
 const petReleaseDates: PetReleaseDate[] = [
+  {
+    name: "Beef",
+    releaseDate: new Date(2026, 2, 25),
+    source: "Brutus",
+  },
   {
     name: "Gull",
     releaseDate: new Date(2025, 11, 19),
