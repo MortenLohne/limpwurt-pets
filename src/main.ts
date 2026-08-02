@@ -56,6 +56,16 @@ type PetReleaseDate = {
 
 const petReleaseDates: PetReleaseDate[] = [
   {
+    name: "Aggy",
+    releaseDate: new Date(2026, 6, 29),
+    source: "Mag Angel",
+  },
+  {
+    name: "Maggot marquess",
+    releaseDate: new Date(2026, 5, 30),
+    source: "Maggot King",
+  },
+  {
     name: "Beef",
     releaseDate: new Date(2026, 1, 25),
     source: "Brutus",
